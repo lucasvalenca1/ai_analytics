@@ -4,13 +4,32 @@ import Header from '../components/Dashboard/Header';
 import MetricCard from '../components/Charts/MetricCard';
 import LineChartComponent from '../components/Charts/LineChartComponent';
 import BarChartComponent from '../components/Charts/BarChartComponent';
+import RetentionChart from '../components/Charts/RetentionChart';
 import AIInsightCard from '../components/Dashboard/AIInsightCard';
+import DateRangeSelector from '../components/Dashboard/DateRangeSelector';
+import ExportButton from '../components/Dashboard/ExportButton';
+import FilterPanel from '../components/Dashboard/FilterPanel';
 import { getAllDashboardData } from '../lib/sampleData';
 
 const Dashboard = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(false);
   const [dashboardData, setDashboardData] = useState(null);
+  const [dateRange, setDateRange] = useState(90);
+  const [filters, setFilters] = useState({
+    device: 'All Devices',
+    location: 'All Locations',
+    userType: 'All Users',
+  });
+
+  const handleDateRangeChange = (range) => {
+    setDateRange(range);
+  };
+
+  const handleCustomRange = (start, end) => {
+    console.log('Custom range:', start, end);
+    setDateRange('custom');
+  };
 
   // Load dark mode preference
   useEffect(() => {
@@ -51,7 +70,13 @@ const Dashboard = () => {
     );
   }
 
-  const { metrics, dau, mau, churn, engagement, revenue, featureUsage, devices, insights } = dashboardData;
+  const { metrics, dau, mau, churn, engagement, revenue, sessionDuration, retention, featureUsage, devices, insights } = dashboardData;
+
+  // Filter data based on date range
+  const filterDataByRange = (data) => {
+    if (dateRange === 'custom' || !data) return data;
+    return data.slice(-dateRange);
+  };
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-dark-bg">
@@ -71,6 +96,27 @@ const Dashboard = () => {
           {/* Content */}
           <main className="flex-1 overflow-y-auto p-4 lg:p-6">
             <div className="max-w-7xl mx-auto space-y-6">
+              {/* Page Header with Controls */}
+              <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                <div>
+                  <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Dashboard Overview</h1>
+                  <p className="text-gray-600 dark:text-gray-400 mt-1">
+                    Track your key metrics and performance
+                  </p>
+                </div>
+                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
+                  <DateRangeSelector
+                    selectedRange={dateRange}
+                    onRangeChange={handleDateRangeChange}
+                    onCustomRange={handleCustomRange}
+                  />
+                  <ExportButton data={dashboardData} filename={`analytics-${new Date().toISOString().split('T')[0]}`} />
+                </div>
+              </div>
+
+              {/* Filters */}
+              <FilterPanel filters={filters} onFiltersChange={setFilters} />
+
               {/* AI Insights */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 {insights.slice(0, 2).map((insight, index) => (
@@ -132,32 +178,51 @@ const Dashboard = () => {
               {/* Charts */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <LineChartComponent
-                  title="Daily Active Users (90 Days)"
-                  data={dau}
+                  title={`Daily Active Users (${dateRange === 'custom' ? 'Custom' : dateRange + ' Days'})`}
+                  data={filterDataByRange(dau)}
                   dataKey="value"
                   color="#3b82f6"
                 />
 
                 <LineChartComponent
-                  title="Monthly Active Users (90 Days)"
-                  data={mau}
+                  title={`Monthly Active Users (${dateRange === 'custom' ? 'Custom' : dateRange + ' Days'})`}
+                  data={filterDataByRange(mau)}
                   dataKey="value"
                   color="#8b5cf6"
                 />
 
                 <LineChartComponent
-                  title="Churn Rate (90 Days)"
-                  data={churn}
+                  title={`Churn Rate (${dateRange === 'custom' ? 'Custom' : dateRange + ' Days'})`}
+                  data={filterDataByRange(churn)}
                   dataKey="value"
                   color="#ef4444"
                   suffix="%"
                 />
 
                 <LineChartComponent
-                  title="Engagement Score (90 Days)"
-                  data={engagement}
+                  title={`Engagement Score (${dateRange === 'custom' ? 'Custom' : dateRange + ' Days'})`}
+                  data={filterDataByRange(engagement)}
                   dataKey="value"
                   color="#10b981"
+                />
+              </div>
+
+              {/* Revenue & Session Duration */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <LineChartComponent
+                  title={`Revenue (${dateRange === 'custom' ? 'Custom' : dateRange + ' Days'})`}
+                  data={filterDataByRange(revenue)}
+                  dataKey="value"
+                  color="#f59e0b"
+                  prefix="$"
+                />
+
+                <LineChartComponent
+                  title={`Session Duration (${dateRange === 'custom' ? 'Custom' : dateRange + ' Days'})`}
+                  data={filterDataByRange(sessionDuration)}
+                  dataKey="value"
+                  color="#06b6d4"
+                  suffix=" min"
                 />
               </div>
 
@@ -177,6 +242,14 @@ const Dashboard = () => {
                   dataKey="value"
                   xAxisKey="name"
                   color="#8b5cf6"
+                />
+              </div>
+
+              {/* Retention Chart */}
+              <div className="grid grid-cols-1 gap-6">
+                <RetentionChart
+                  title="User Retention by Cohort"
+                  data={retention}
                 />
               </div>
             </div>

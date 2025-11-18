@@ -3,6 +3,10 @@ import { AuthProvider, useAuth } from './hooks/useAuth';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
+import Events from './pages/Events';
+import Funnels from './pages/Funnels';
+import Realtime from './pages/Realtime';
+import Settings from './pages/Settings';
 
 // Protected Route Component
 const ProtectedRoute = ({ children }) => {
@@ -69,6 +73,38 @@ function App() {
             element={
               <ProtectedRoute>
                 <Dashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/events"
+            element={
+              <ProtectedRoute>
+                <Events />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/funnels"
+            element={
+              <ProtectedRoute>
+                <Funnels />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/realtime"
+            element={
+              <ProtectedRoute>
+                <Realtime />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/settings"
+            element={
+              <ProtectedRoute>
+                <Settings />
               </ProtectedRoute>
             }
           />

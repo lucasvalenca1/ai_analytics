@@ -1,6 +1,6 @@
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
-const LineChartComponent = ({ title, data, dataKey, color, suffix = '' }) => {
+const LineChartComponent = ({ title, data, dataKey, color, suffix = '', prefix = '' }) => {
   // Custom tooltip
   const CustomTooltip = ({ active, payload, label }) => {
     if (active && payload && payload.length) {
@@ -8,7 +8,7 @@ const LineChartComponent = ({ title, data, dataKey, color, suffix = '' }) => {
         <div className="bg-white dark:bg-dark-surface border border-gray-200 dark:border-dark-border rounded-lg shadow-lg p-3">
           <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">{label}</p>
           <p className="text-lg font-bold text-gray-900 dark:text-white">
-            {payload[0].value.toLocaleString()}{suffix}
+            {prefix}{payload[0].value.toLocaleString()}{suffix}
           </p>
         </div>
       );

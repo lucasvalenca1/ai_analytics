@@ -316,6 +316,67 @@ export const generateAIInsights = () => {
 };
 
 /**
+ * Generate Event Tracking data
+ */
+export const generateEventData = () => {
+  return [
+    { name: 'page_view', category: 'Navigation', count: 45678, uniqueUsers: 8234, last24h: 1523, trend: 5.2 },
+    { name: 'button_click', category: 'Interaction', count: 23456, uniqueUsers: 6543, last24h: 876, trend: 3.1 },
+    { name: 'form_submit', category: 'Conversion', count: 8765, uniqueUsers: 4321, last24h: 234, trend: -2.3 },
+    { name: 'search', category: 'Interaction', count: 12345, uniqueUsers: 5678, last24h: 456, trend: 8.7 },
+    { name: 'signup_complete', category: 'Conversion', count: 3456, uniqueUsers: 3456, last24h: 123, trend: 12.4 },
+    { name: 'login', category: 'Navigation', count: 34567, uniqueUsers: 7890, last24h: 1234, trend: 1.8 },
+    { name: 'logout', category: 'Navigation', count: 12345, uniqueUsers: 6789, last24h: 456, trend: -0.5 },
+    { name: 'file_download', category: 'Interaction', count: 5678, uniqueUsers: 2345, last24h: 189, trend: 6.3 },
+    { name: 'share', category: 'Interaction', count: 2345, uniqueUsers: 1234, last24h: 87, trend: 15.2 },
+    { name: 'purchase', category: 'Conversion', count: 1234, uniqueUsers: 1234, last24h: 45, trend: 9.8 },
+    { name: 'add_to_cart', category: 'Conversion', count: 4567, uniqueUsers: 2345, last24h: 167, trend: 7.4 },
+    { name: 'error', category: 'Error', count: 234, uniqueUsers: 189, last24h: 12, trend: -23.5 },
+    { name: 'video_play', category: 'Interaction', count: 6789, uniqueUsers: 3456, last24h: 234, trend: 4.6 },
+    { name: 'scroll_depth_50', category: 'Interaction', count: 23456, uniqueUsers: 7890, last24h: 876, trend: 2.1 },
+    { name: 'api_call', category: 'Navigation', count: 98765, uniqueUsers: 5678, last24h: 3456, trend: 11.3 },
+  ];
+};
+
+/**
+ * Generate Funnel data
+ */
+export const generateFunnelData = () => {
+  return {
+    signup: {
+      name: 'User Signup',
+      steps: [
+        { name: 'Landing Page Visit', users: 10000, conversionRate: 100, avgTime: '0s' },
+        { name: 'Click Sign Up', users: 4500, conversionRate: 45, avgTime: '15s' },
+        { name: 'Fill Form', users: 3200, conversionRate: 32, avgTime: '45s' },
+        { name: 'Verify Email', users: 2800, conversionRate: 28, avgTime: '2m' },
+        { name: 'Complete Profile', users: 2100, conversionRate: 21, avgTime: '1m 30s' },
+      ],
+    },
+    purchase: {
+      name: 'Purchase',
+      steps: [
+        { name: 'View Product', users: 8000, conversionRate: 100, avgTime: '0s' },
+        { name: 'Add to Cart', users: 3200, conversionRate: 40, avgTime: '30s' },
+        { name: 'Begin Checkout', users: 1920, conversionRate: 24, avgTime: '1m' },
+        { name: 'Enter Payment', users: 1440, conversionRate: 18, avgTime: '2m' },
+        { name: 'Complete Purchase', users: 1200, conversionRate: 15, avgTime: '30s' },
+      ],
+    },
+    onboarding: {
+      name: 'Onboarding',
+      steps: [
+        { name: 'Account Created', users: 5000, conversionRate: 100, avgTime: '0s' },
+        { name: 'Welcome Tour', users: 4250, conversionRate: 85, avgTime: '20s' },
+        { name: 'Connect Integration', users: 2750, conversionRate: 55, avgTime: '3m' },
+        { name: 'Invite Team', users: 1500, conversionRate: 30, avgTime: '2m' },
+        { name: 'First Report', users: 1000, conversionRate: 20, avgTime: '5m' },
+      ],
+    },
+  };
+};
+
+/**
  * Get all dashboard data
  */
 export const getAllDashboardData = () => {
