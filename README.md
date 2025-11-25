@@ -1,6 +1,8 @@
-# Product Analytics Dashboard
+# 🚀 AI Product Analytics Dashboard
 
-A professional, production-ready analytics dashboard built with React 18, Firebase, and Tailwind CSS. This portfolio project demonstrates full-stack development skills including modern frontend architecture, authentication, data visualization, and responsive design.
+Open-source, privacy-first analytics platform for product teams. Track user behavior, analyze metrics, and get AI-powered insights - all without compromising user privacy.
+
+**Complete full-stack solution with React frontend, Python FastAPI backend, Firestore database, and JavaScript tracking SDK.**
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![React](https://img.shields.io/badge/react-18.2.0-blue.svg)
@@ -13,31 +15,51 @@ A professional, production-ready analytics dashboard built with React 18, Fireba
 
 ## ✨ Features
 
-### Core Functionality
-- **Firebase Authentication** - Secure email/password authentication with session management
-- **Real-time Dashboard** - Interactive analytics dashboard with 90 days of sample data
-- **Data Visualization** - Beautiful charts powered by Recharts
-- **Dark Mode** - Persistent theme toggle with localStorage
-- **Responsive Design** - Mobile-first design that works on all devices
-- **AI Insights** - Sample AI-powered insights and recommendations
+### 📊 Analytics Dashboard
+- **Real-time Metrics** - DAU, MAU, churn rate, engagement score
+- **Time Series Charts** - Track trends over 7, 30, or 90 days
+- **Custom Date Ranges** - Flexible date picker for any period
+- **User Segmentation** - Filter by device, location, user type
+- **Event Tracking** - Complete event history with search and filters
+- **Funnel Analysis** - Visualize user journeys and drop-off points
+- **Retention Cohorts** - Track user retention over time
+- **Device Breakdown** - Desktop, mobile, tablet analytics
+- **Feature Usage** - See which features users love
+- **Export Data** - CSV, JSON, and PDF reports
+- **Dark Mode** - Beautiful dark theme with persistence
 
-### Key Metrics Tracked
-- Daily Active Users (DAU)
-- Monthly Active Users (MAU)
-- Churn Rate
-- Engagement Score
-- Revenue Trends
-- Feature Usage
-- Device Breakdown
-- User Retention
+### 🤖 AI-Powered Insights
+- **Google Gemini Integration** - AI analyzes your metrics automatically
+- **Actionable Recommendations** - Get specific suggestions to improve KPIs
+- **Trend Detection** - Identify patterns in user behavior
+- **Anomaly Alerts** - Detect unusual patterns
+- **Custom Analysis** - Generate insights for specific metrics
 
-### Technical Highlights
-- **Modern React** - Functional components with hooks
-- **Firebase Integration** - Authentication and Firestore ready
-- **Tailwind CSS** - Utility-first CSS framework with custom design system
-- **Vite** - Lightning-fast build tool and dev server
-- **React Router** - Client-side routing with protected routes
-- **Code Organization** - Clean folder structure following best practices
+### 🔒 Privacy-First & GDPR Compliant
+- **No PII Collection** - We don't store personal information by default
+- **IP Anonymization** - Last octet removed automatically
+- **Do Not Track** - Respects browser DNT setting
+- **No Third-Party Cookies** - Uses localStorage only
+- **Configurable Retention** - You control how long data is kept
+- **User Consent** - Built-in consent management
+
+### 📡 JavaScript Tracking SDK
+- **Lightweight** - Only ~5KB minified + gzipped
+- **Auto-tracking** - Pageviews, clicks, forms, scrolls
+- **Session Management** - Automatic session creation and tracking
+- **Batch Sending** - Efficient event batching to reduce requests
+- **Custom Events** - Track any custom event you need
+- **Error Tracking** - Capture and track errors
+- **TypeScript Support** - Full type definitions included
+
+### ⚡ Backend API (Python FastAPI)
+- **RESTful API** - Clean, documented endpoints
+- **Firebase Auth** - Secure token-based authentication
+- **Rate Limiting** - 60 requests/minute per user
+- **Data Aggregation** - Daily metrics calculated automatically
+- **Batch Processing** - Handle high-volume event ingestion
+- **Scheduled Jobs** - Automatic data cleanup and aggregation
+- **Real-time Analytics** - Live user tracking
 
 ## 📋 Prerequisites
 
