@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Analytics SDK Demo</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      color: white;
+      padding: 40px 0;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      margin: 20px 0;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      color: #667eea;
+    }
+
+    .button-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin: 20px 0;
+    }
+
+    button, .link-button {
+      padding: 15px 25px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: #667eea;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #5568d3;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+    }
+
+    .btn-secondary {
+      background: #f3f4f6;
+      color: #374151;
+    }
+
+    .btn-secondary:hover {
+      background: #e5e7eb;
+    }
+
+    form {
+      display: grid;
+      gap: 15px;
+    }
+
+    label {
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e5e7eb;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.3s;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    .event-log {
+      background: #1f2937;
+      color: #10b981;
+      padding: 20px;
+      border-radius: 8px;
+      max-height: 300px;
+      overflow-y: auto;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+    }
+
+    .event-log-item {
+      margin: 5px 0;
+      padding: 5px 0;
+      border-bottom: 1px solid #374151;
+    }
+
+    .timestamp {
+      color: #9ca3af;
+      margin-right: 10px;
+    }
+
+    .link-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .demo-link {
+      color: #667eea;
+      text-decoration: none;
+      padding: 10px;
+      border: 2px solid #e5e7eb;
+      border-radius: 8px;
+      transition: all 0.3s;
+    }
+
+    .demo-link:hover {
+      background: #f3f4f6;
+      border-color: #667eea;
+    }
+
+    .info-box {
+      background: #eff6ff;
+      border-left: 4px solid #3b82f6;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 4px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+      margin: 20px 0;
+    }
+
+    .stat-card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: bold;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🚀 AI Analytics SDK Demo</h1>
+      <p class="subtitle">Test the tracking SDK with real interactions</p>
+    </header>
+
+    <!-- SDK Status -->
+    <div class="card">
+      <h2 class="section-title">📊 SDK Status</h2>
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-value" id="session-id">Loading...</div>
+          <div class="stat-label">Session ID</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="events-sent">0</div>
+          <div class="stat-label">Events Sent</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="user-status">Anonymous</div>
+          <div class="stat-label">User Status</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Custom Events -->
+    <div class="card">
+      <h2 class="section-title">🎯 Track Custom Events</h2>
+      <div class="button-grid">
+        <button class="btn-primary" onclick="trackButtonClick('Primary Action')">
+          Primary Action
+        </button>
+        <button class="btn-secondary" onclick="trackButtonClick('Secondary Action')">
+          Secondary Action
+        </button>
+        <button class="btn-primary" onclick="trackFeatureUsage('Export')">
+          Export Data
+        </button>
+        <button class="btn-primary" onclick="trackFeatureUsage('Share')">
+          Share Content
+        </button>
+      </div>
+
+      <div class="info-box">
+        <strong>Try it:</strong> Click any button above to track a custom event. Open your browser's Network tab to see the API calls.
+      </div>
+    </div>
+
+    <!-- User Identification -->
+    <div class="card">
+      <h2 class="section-title">👤 User Identification</h2>
+      <form id="identify-form" onsubmit="identifyUser(event)">
+        <div>
+          <label for="user-id">User ID</label>
+          <input type="text" id="user-id" placeholder="user_12345" required>
+        </div>
+        <div>
+          <label for="user-email">Email (optional)</label>
+          <input type="email" id="user-email" placeholder="user@example.com">
+        </div>
+        <div>
+          <label for="user-plan">Plan</label>
+          <select id="user-plan">
+            <option value="free">Free</option>
+            <option value="pro">Pro</option>
+            <option value="enterprise">Enterprise</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary">Identify User</button>
+      </form>
+      <button onclick="resetUser()" class="btn-secondary" style="width: 100%; margin-top: 10px;">
+        Reset User
+      </button>
+    </div>
+
+    <!-- Link Tracking -->
+    <div class="card">
+      <h2 class="section-title">🔗 Link Tracking</h2>
+      <div class="link-list">
+        <a href="#" class="demo-link" onclick="return false;">Dashboard Link</a>
+        <a href="#" class="demo-link" onclick="return false;">Reports Link</a>
+        <a href="#" class="demo-link" onclick="return false;">Settings Link</a>
+        <a href="https://github.com" class="demo-link" target="_blank">External Link (GitHub)</a>
+      </div>
+      <div class="info-box">
+        <strong>Auto-tracked:</strong> All link clicks are automatically tracked with URL and text.
+      </div>
+    </div>
+
+    <!-- Form Tracking -->
+    <div class="card">
+      <h2 class="section-title">📝 Form Tracking</h2>
+      <form id="demo-form" onsubmit="handleFormSubmit(event)">
+        <div>
+          <label for="product">Product</label>
+          <select id="product">
+            <option value="widget-a">Widget A</option>
+            <option value="widget-b">Widget B</option>
+            <option value="gadget-c">Gadget C</option>
+          </select>
+        </div>
+        <div>
+          <label for="quantity">Quantity</label>
+          <input type="number" id="quantity" value="1" min="1" max="10">
+        </div>
+        <button type="submit" class="btn-primary">Add to Cart (Form Submit)</button>
+      </form>
+      <div class="info-box">
+        <strong>Auto-tracked:</strong> Form submissions are automatically captured.
+      </div>
+    </div>
+
+    <!-- Event Log -->
+    <div class="card">
+      <h2 class="section-title">📋 Event Log</h2>
+      <div class="event-log" id="event-log">
+        <div class="event-log-item">
+          <span class="timestamp">[System]</span> SDK initialized
+        </div>
+      </div>
+      <button onclick="clearLog()" class="btn-secondary" style="margin-top: 10px;">
+        Clear Log
+      </button>
+    </div>
+  </div>
+
+  <!-- Load SDK -->
+  <script src="ai-analytics.js"></script>
+
+  <!-- Initialize -->
+  <script>
+    // Initialize the SDK with debug mode
+    const analytics = new AIAnalytics({
+      apiUrl: 'http://localhost:8000/api',
+      debug: true,
+      autoTrack: true,
+      trackPageViews: true,
+      trackClicks: true,
+      trackForms: true,
+      trackScrolls: false,
+    });
+
+    // Update UI with session info
+    setTimeout(() => {
+      document.getElementById('session-id').textContent =
+        analytics.sessionId ? analytics.sessionId.substring(0, 8) + '...' : 'N/A';
+    }, 500);
+
+    // Track events counter
+    let eventsTracked = 0;
+
+    // Override track method to update UI
+    const originalTrack = analytics.track.bind(analytics);
+    analytics.track = function(...args) {
+      originalTrack(...args);
+      eventsTracked++;
+      document.getElementById('events-sent').textContent = eventsTracked;
+      logEvent(args[0], args[1] || {});
+    };
+
+    // Custom event functions
+    function trackButtonClick(action) {
+      analytics.track('button_clicked', {
+        action,
+        timestamp: new Date().toISOString(),
+      });
+    }
+
+    function trackFeatureUsage(feature) {
+      analytics.track('feature_used', {
+        feature_name: feature,
+        timestamp: new Date().toISOString(),
+      });
+    }
+
+    function identifyUser(event) {
+      event.preventDefault();
+      const userId = document.getElementById('user-id').value;
+      const email = document.getElementById('user-email').value;
+      const plan = document.getElementById('user-plan').value;
+
+      analytics.identify(userId, {
+        email: email || undefined,
+        plan,
+      });
+
+      document.getElementById('user-status').textContent = userId;
+      alert(`User identified: ${userId}`);
+    }
+
+    function resetUser() {
+      analytics.reset();
+      document.getElementById('user-status').textContent = 'Anonymous';
+      document.getElementById('identify-form').reset();
+      alert('User reset! New session started.');
+    }
+
+    function handleFormSubmit(event) {
+      event.preventDefault();
+      const product = document.getElementById('product').value;
+      const quantity = document.getElementById('quantity').value;
+
+      analytics.track('add_to_cart', {
+        product,
+        quantity: parseInt(quantity),
+      });
+
+      alert(`Added ${quantity}x ${product} to cart!`);
+    }
+
+    function logEvent(eventName, properties) {
+      const log = document.getElementById('event-log');
+      const item = document.createElement('div');
+      item.className = 'event-log-item';
+
+      const time = new Date().toLocaleTimeString();
+      const propsStr = Object.keys(properties).length > 0
+        ? JSON.stringify(properties, null, 2)
+        : '';
+
+      item.innerHTML = `<span class="timestamp">[${time}]</span> <strong>${eventName}</strong>${propsStr ? '<br>' + propsStr : ''}`;
+      log.appendChild(item);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function clearLog() {
+      const log = document.getElementById('event-log');
+      log.innerHTML = '<div class="event-log-item"><span class="timestamp">[System]</span> Log cleared</div>';
+    }
+
+    // Track page load complete
+    window.addEventListener('load', () => {
+      analytics.track('demo_page_loaded', {
+        load_time: performance.timing.loadEventEnd - performance.timing.navigationStart,
+      });
+    });
+  </script>
+</body>
+</html>

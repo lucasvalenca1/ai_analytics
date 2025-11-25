@@ -1,0 +1,40 @@
+{
+  "name": "@ai-analytics/sdk",
+  "version": "1.0.0",
+  "description": "Lightweight JavaScript SDK for tracking user analytics",
+  "main": "ai-analytics.js",
+  "types": "ai-analytics.d.ts",
+  "files": [
+    "ai-analytics.js",
+    "ai-analytics.min.js",
+    "ai-analytics.d.ts",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "terser ai-analytics.js -o ai-analytics.min.js --compress --mangle",
+    "demo": "python3 -m http.server 8080",
+    "test": "echo \"No tests yet\" && exit 0"
+  },
+  "keywords": [
+    "analytics",
+    "tracking",
+    "metrics",
+    "product-analytics",
+    "web-analytics",
+    "gdpr",
+    "privacy"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/ai-analytics.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-org/ai-analytics/issues"
+  },
+  "homepage": "https://github.com/your-org/ai-analytics#readme",
+  "devDependencies": {
+    "terser": "^5.24.0"
+  }
+}
