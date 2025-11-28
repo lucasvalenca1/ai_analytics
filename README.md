@@ -7,7 +7,7 @@ A professional, production-ready analytics dashboard built with React 18, Fireba
 ![Firebase](https://img.shields.io/badge/firebase-10.7.1-orange.svg)
 ![Tailwind CSS](https://img.shields.io/badge/tailwindcss-3.4.0-38bdf8.svg)
 
-## 🚀 Live Demo
+## 🚀 Live Demo -  "backend in development" - AI + Python integrations.
 
 **Production URL:** [https://aiproductanalytics.smart8.co.uk](https://aiproductanalytics.smart8.co.uk)
 
